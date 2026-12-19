@@ -1,0 +1,117 @@
+---
+import { NAV_ITEMS, SITE_CONFIG } from '../lib/site';
+
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">{SITE_CONFIG.name}</p>
+      <p class="footer-copy">
+        Sitio informativo del gremio de roleplay. Contenido editorial editable en Markdown.
+      </p>
+    </div>
+
+    <nav aria-label="Enlaces del pie de página">
+      <ul class="footer-links">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer-meta">
+      <a
+        href={SITE_CONFIG.discordInviteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-discord"
+      >
+        Discord del gremio
+      </a>
+      <p class="muted footer-year">
+        © {year} {SITE_CONFIG.name}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-subtle);
+    background-color: #08090b;
+    padding-block: var(--space-6);
+    margin-top: var(--space-7);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      grid-template-columns: 1.5fr 2fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .footer-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-copy {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+    font-size: 0.9rem;
+  }
+
+  .footer-links a {
+    color: var(--text-secondary);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-gold);
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .footer-meta {
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+
+  .footer-discord {
+    font-weight: 600;
+    color: var(--accent-gold);
+  }
+
+  .footer-year {
+    font-size: 0.82rem;
+    margin-bottom: 0;
+  }
+</style>

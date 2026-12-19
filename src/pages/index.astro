@@ -1,0 +1,164 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../lib/site';
+import { EVENT_STATUS_LABELS, formatEventDate, sortByOrder, sortEventsByDate } from '../lib/guild';
+
+const loreCount = (await getCollection('lore')).length;
+const reglasCount = (await getCollection('reglas')).length;
+const rosterEntries = sortByOrder(await getCollection('roster'));
+const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2);
+---
+
+<BaseLayout title={SITE_CONFIG.name} description={SITE_CONFIG.description}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Hermandad de roleplay · Fase pública</p>
+      <h1>El silencio también dicta sentencias.</h1>
+      <p class="hero-lead">
+        {SITE_CONFIG.name} es un gremio de roleplay centrado en intriga, infiltración y contratos
+        con consecuencias narrativas. Explora nuestro lore, conoce el código y únete a la próxima
+        vigilia.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/como-unirse">
+          Cómo unirse
+        </a>
+        <a class="btn btn--ghost" href="/lore">
+          Leer el lore
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <article class="card card--accent">
+          <span class="badge badge--gold">Archivo</span>
+          <h2>Lore del gremio</h2>
+          <p>
+            {loreCount} crónicas publicadas sobre el origen de la orden, sus círculos internos y el
+            equilibrio que sostiene en las sombras.
+          </p>
+          <a href="/lore">Explorar crónicas →</a>
+        </article>
+
+        <article class="card card--accent">
+          <span class="badge badge--crimson">Código</span>
+          <h2>Reglas y Credo</h2>
+          <p>
+            {reglasCount} apartados claros que separan la convivencia fuera de rol (OOC) de las
+            leyes internas de interpretación (IC).
+          </p>
+          <a href="/reglas">Leer reglas →</a>
+        </article>
+
+        <article class="card card--accent">
+          <span class="badge">Miembros</span>
+          <h2>Roster activo</h2>
+          <p>
+            {rosterEntries.length} fichas públicas de ejemplo. Conoce rangos, alias y especialidades
+            de quienes sostienen la red.
+          </p>
+          <a href="/roster">Ver roster →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section events-preview">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tablón de convocatorias</p>
+          <h2>Eventos recientes y próximos</h2>
+        </div>
+        <a href="/eventos">Ver todos →</a>
+      </div>
+
+      <div class="grid-2">
+        {latestEvents.map((evento) => (
+          <article class="card">
+            <div class="event-meta">
+              <span
+                class:list={[
+                  'badge',
+                  evento.data.estado === 'proximo' && 'badge--crimson',
+                  evento.data.estado === 'en-curso' && 'badge--gold',
+                ]}
+              >
+                {EVENT_STATUS_LABELS[evento.data.estado]}
+              </span>
+              <time datetime={evento.data.fecha.toISOString()} class="muted">
+                {formatEventDate(evento.data.fecha)}
+              </time>
+            </div>
+            <h3>{evento.data.titulo}</h3>
+            <p>{evento.data.resumen}</p>
+            <p class="muted event-location">Ubicación: {evento.data.ubicacion}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(4rem, 9vw, 6.5rem);
+    border-bottom: 1px solid var(--border-subtle);
+    background: radial-gradient(circle at 75% 20%, rgba(194, 54, 68, 0.16), transparent 50%);
+  }
+
+  .hero-inner {
+    max-width: 50rem;
+    margin-inline: 0;
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-lead {
+    font-size: 1.15rem;
+    max-width: 56ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .events-preview {
+    padding-top: var(--space-4);
+  }
+
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .section-heading h2 {
+    margin-bottom: 0;
+  }
+
+  .event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.88rem;
+  }
+
+  .event-location {
+    font-size: 0.9rem;
+  }
+</style>

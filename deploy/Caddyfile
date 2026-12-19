@@ -1,0 +1,30 @@
+# Ref: docs/adr/0002-hosting-debian-caddy-y-cloudflare-tunnel.md
+# Reemplazá tu-dominio.example por el dominio real del gremio.
+
+tu-dominio.example {
+	root * /var/www/rp-guild-web
+	encode zstd gzip
+	file_server
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	@static_assets path /_astro/* /favicon.svg /galeria/*
+	header @static_assets Cache-Control "public, max-age=31536000, immutable"
+
+	handle_errors {
+		@404 expression {err.status_code} == 404
+		respond @404 "Página no encontrada" 404
+	}
+}
+
+# Alternativa detrás de NAT/CGNAT con Cloudflare Tunnel (cloudflared):
+# http://127.0.0.1:8080 {
+# 	root * /var/www/rp-guild-web
+# 	encode zstd gzip
+# 	file_server
+# }

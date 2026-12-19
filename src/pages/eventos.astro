@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { EVENT_STATUS_LABELS, formatEventDate, sortEventsByDate } from '../lib/guild';
+
+const entries = sortEventsByDate(await getCollection('eventos'));
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<BaseLayout
+  title="Eventos"
+  description="Calendario de tramas, convocatorias y crónicas pasadas del gremio."
+>
+  <PageHeader
+    eyebrow="Agenda clandestina"
+    title="Eventos"
+    description="Próximas sesiones de roleplay y archivo de operaciones completadas. Cada evento es un archivo Markdown en src/content/eventos/."
+  />
+
+  <section class="section">
+    <div class="container events-list">
+      {renderedEntries.map(({ entry, Content }) => (
+        <article class="card event-card" id={entry.id}>
+          <div class="event-header">
+            <span
+              class:list={[
+                'badge',
+                entry.data.estado === 'proximo' && 'badge--crimson',
+                entry.data.estado === 'en-curso' && 'badge--gold',
+              ]}
+            >
+              {EVENT_STATUS_LABELS[entry.data.estado]}
+            </span>
+            <time datetime={entry.data.fecha.toISOString()} class="muted">
+              {formatEventDate(entry.data.fecha)}
+            </time>
+          </div>
+          <h2>{entry.data.titulo}</h2>
+          <p class="event-location">
+            <strong>Ubicación:</strong> {entry.data.ubicacion}
+          </p>
+          <div class="prose">
+            <Content />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .events-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .event-card {
+    padding: var(--space-6);
+  }
+
+  .event-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 0.9rem;
+  }
+
+  .event-card h2 {
+    margin-bottom: 0;
+  }
+
+  .event-location {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+</style>

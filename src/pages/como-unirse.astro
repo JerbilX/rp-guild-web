@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE_CONFIG } from '../lib/site';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Lee el Lore y las Reglas',
+    text: 'Asegúrate de que el tono de roleplay oscuro y nuestro código de convivencia OOC coinciden con lo que buscas.',
+  },
+  {
+    number: '02',
+    title: 'Únete al servidor de Discord',
+    text: 'Preséntate en el canal de bienvenida indicando tu disponibilidad aproximada y el tipo de personaje que te interesa interpretar.',
+  },
+  {
+    number: '03',
+    title: 'Entrevista breve y escena de ingreso',
+    text: 'Un oficial conversará contigo fuera de rol para alinear expectativas y coordinar tu primera escena como iniciado.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cómo unirse"
+  description="Pasos para postularse e ingresar al servidor de Discord de La Hoja Velada."
+>
+  <PageHeader
+    eyebrow="Reclutamiento abierto"
+    title="Cómo unirse"
+    description="En Fase 1 el reclutamiento se coordina directamente a través de nuestro servidor de Discord."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {steps.map((step) => (
+          <article class="card card--accent">
+            <span class="badge badge--gold">Paso {step.number}</span>
+            <h2>{step.title}</h2>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <hr class="divider" />
+
+      <div class="card cta-card">
+        <div>
+          <p class="eyebrow">Punto de encuentro</p>
+          <h2>Servidor de Discord</h2>
+          <p>
+            Sustituye el enlace de invitación placeholder en <code>src/lib/site.ts</code> antes de
+            publicar el sitio en producción.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a
+            class="btn btn--primary"
+            href={SITE_CONFIG.discordInviteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Entrar al Discord
+          </a>
+          <a class="btn btn--ghost" href="/reglas">
+            Revisar reglas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cta-card {
+    padding: var(--space-6);
+    border-color: var(--border-accent);
+    background: linear-gradient(135deg, var(--bg-surface), rgba(111, 32, 42, 0.16));
+  }
+
+  @media (min-width: 768px) {
+    .cta-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+  }
+
+  .cta-card code {
+    font-size: 0.9em;
+    color: var(--accent-gold);
+    background-color: var(--bg-canvas);
+    padding: 0.15rem 0.35rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    flex-shrink: 0;
+  }
+</style>
