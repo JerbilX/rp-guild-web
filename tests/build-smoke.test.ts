@@ -27,7 +27,8 @@ describe('build smoke test', () => {
 
       const html = readFileSync(fullPath, 'utf8');
       expect(html).toContain('<main id="contenido">');
-      expect(html).toContain('La Hoja Velada');
+      expect(html).toContain('lang="en"');
+      expect(html).toContain('Sentinel Black Candle');
     }
 
     expect(existsSync(join(DIST_DIR, 'favicon.svg'))).toBe(true);

@@ -1,11 +1,11 @@
 ---
-titulo: Noche del Farol Apagado
-resumen: Reunión trimestral de evaluación de contratos y presentación de nuevos iniciados.
+titulo: Night of the Unlit Lantern
+resumen: Quarterly gathering to review contracts and introduce new initiates.
 fecha: 2027-01-16
-ubicacion: Cripta del Puerto Viejo
+ubicacion: Old Harbor Crypt
 estado: proximo
 ---
 
-Convocatoria abierta para iniciados y hojas activas. Durante la velada se asignarán las duplas de vigilancia para la temporada y se realizará el juramento de los aspirantes aprobados.
+Open call for initiates and active blades. During the evening, watch pairs for the season will be assigned and approved applicants will swear the oath.
 
-Llevar vestimenta sobria sin emblemas de otras facciones. Las escenas se coordinarán desde el canal de eventos de Discord 30 minutos antes del inicio.
+Wear sober attire with no emblems of other factions. Scenes will be coordinated in the Discord events channel 30 minutes before start.

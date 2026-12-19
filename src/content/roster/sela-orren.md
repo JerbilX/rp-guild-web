@@ -1,10 +1,10 @@
 ---
 nombre: Sela Orren
-alias: Tinta Negra
-rango: Iniciado
-especialidad: Espionaje y correspondencia cifrada
+alias: Black Ink
+rango: Initiate
+especialidad: Espionage and ciphered correspondence
 estado: activo
 orden: 3
 ---
 
-Aprendiz del círculo de los Ojos de Cera. Aporta reportes sobre el movimiento de caravanas y mantiene el catálogo de alias de la orden.
+Apprentice of the Wax Eyes circle. Reports on caravan movements and maintains the guild's catalog of aliases.

@@ -1,11 +1,11 @@
 ---
-titulo: El Archivo de los Tres Sellos
-resumen: Operación narrativa de recuperación de cartas cifradas antes del amanecer.
+titulo: The Three Seals Archive
+resumen: Narrative operation to recover ciphered letters before dawn.
 fecha: 2026-12-05
-ubicacion: Barrio de los Escribas
+ubicacion: Scribes' Quarter
 estado: finalizado
 ---
 
-Dos células infiltraron la casa de subastas durante la gala de invierno y sustituyeron el registro original por una copia incompleta sin alertar a la guardia.
+Two cells infiltrated the auction house during the winter gala and replaced the original ledger with an incomplete copy without alerting the watch.
 
-La crónica completa y las consecuencias para la facción mercante están disponibles en el canal de resúmenes de historia.
+The full chronicle and its consequences for the merchant faction are available in the story-recap channel.

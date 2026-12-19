@@ -24,14 +24,14 @@ const { currentPath } = Astro.props;
       class="nav-toggle"
       aria-expanded="false"
       aria-controls="primary-navigation"
-      aria-label="Abrir menú de navegación"
+      aria-label="Open navigation menu"
     >
       <span class="nav-toggle-bar" aria-hidden="true"></span>
       <span class="nav-toggle-bar" aria-hidden="true"></span>
       <span class="nav-toggle-bar" aria-hidden="true"></span>
     </button>
 
-    <nav id="primary-navigation" class="primary-nav" aria-label="Navegación principal">
+    <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
       <ul class="nav-list">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(currentPath, item.href);
@@ -63,7 +63,7 @@ const { currentPath } = Astro.props;
       toggle.setAttribute('aria-expanded', String(nextState));
       toggle.setAttribute(
         'aria-label',
-        nextState ? 'Cerrar menú de navegación' : 'Abrir menú de navegación',
+        nextState ? 'Close navigation menu' : 'Open navigation menu',
       );
       nav.classList.toggle('primary-nav--open', nextState);
     });

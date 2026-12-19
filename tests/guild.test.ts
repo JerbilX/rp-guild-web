@@ -29,10 +29,10 @@ describe('sortEventsByDate', () => {
 });
 
 describe('formatEventDate', () => {
-  it('formatea una fecha válida en español UTC', () => {
+  it('formats a valid date in English UTC', () => {
     const formatted = formatEventDate(new Date('2027-01-16T00:00:00Z'));
     expect(formatted).toContain('2027');
-    expect(formatted.toLowerCase()).toContain('enero');
+    expect(formatted.toLowerCase()).toContain('january');
   });
 
   it('lanza error explícito ante fecha inválida', () => {

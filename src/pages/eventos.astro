@@ -14,13 +14,13 @@ const renderedEntries = await Promise.all(
 ---
 
 <BaseLayout
-  title="Eventos"
-  description="Calendario de tramas, convocatorias y crónicas pasadas del gremio."
+  title="Events"
+  description="Schedule of storylines, dispatches, and past chronicles of the guild."
 >
   <PageHeader
-    eyebrow="Agenda clandestina"
-    title="Eventos"
-    description="Próximas sesiones de roleplay y archivo de operaciones completadas. Cada evento es un archivo Markdown en src/content/eventos/."
+    eyebrow="Clandestine Ledger"
+    title="Events"
+    description="Upcoming roleplay sessions and archived operations. Each event is a Markdown file inside src/content/eventos/."
   />
 
   <section class="section">
@@ -43,7 +43,7 @@ const renderedEntries = await Promise.all(
           </div>
           <h2>{entry.data.titulo}</h2>
           <p class="event-location">
-            <strong>Ubicación:</strong> {entry.data.ubicacion}
+            <strong>Location:</strong> {entry.data.ubicacion}
           </p>
           <div class="prose">
             <Content />

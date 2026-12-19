@@ -13,11 +13,14 @@ const renderedEntries = await Promise.all(
 );
 ---
 
-<BaseLayout title="Reglas" description="Código de convivencia OOC y Credo interno IC del gremio.">
+<BaseLayout
+  title="Rules"
+  description="Out-of-character (OOC) code of conduct and in-character (IC) guild creed."
+>
   <PageHeader
-    eyebrow="Código de la hermandad"
-    title="Reglas y Credo"
-    description="Todo aspirante debe leer y aceptar estas normas antes de ingresar. El contenido vive en archivos Markdown en src/content/reglas/."
+    eyebrow="Code of the Guild"
+    title="Rules & Creed"
+    description="Every applicant must read and accept these rules before joining. Content lives in Markdown files inside src/content/reglas/."
   />
 
   <section class="section">
@@ -34,7 +37,7 @@ const renderedEntries = await Promise.all(
             >
               {RULE_SEVERITY_LABELS[entry.data.severidad]}
             </span>
-            <span class="muted">Sección {entry.data.orden}</span>
+            <span class="muted">Section {entry.data.orden}</span>
           </div>
           <h2>{entry.data.titulo}</h2>
           <p class="rule-summary">{entry.data.resumen}</p>
