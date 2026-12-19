@@ -15,12 +15,12 @@ const renderedEntries = await Promise.all(
 
 <BaseLayout
   title="Roster"
-  description="Miembros, rangos y especialidades públicas de La Hoja Velada."
+  description="Public members, ranks, and specialties of Sentinel Black Candle."
 >
   <PageHeader
-    eyebrow="Registro de sombras"
-    title="Roster y Miembros"
-    description="Fichas públicas de ejemplo administradas desde src/content/roster/. En Fase 2 estas fichas evolucionarán hacia cuentas con múltiples personajes."
+    eyebrow="Registry of Shadows"
+    title="Roster & Members"
+    description="Sample public dossiers managed from src/content/roster/. In Phase 2 these profiles will evolve into user accounts with multiple characters."
   />
 
   <section class="section">
@@ -36,10 +36,10 @@ const renderedEntries = await Promise.all(
             </div>
             <div>
               <h2>{entry.data.nombre}</h2>
-              <p class="member-alias">Alias: «{entry.data.alias}»</p>
+              <p class="member-alias">Alias: “{entry.data.alias}”</p>
             </div>
             <p class="member-spec">
-              <strong>Especialidad:</strong> {entry.data.especialidad}
+              <strong>Specialty:</strong> {entry.data.especialidad}
             </p>
             <div class="prose member-bio">
               <Content />

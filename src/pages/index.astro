@@ -13,19 +13,18 @@ const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2
 <BaseLayout title={SITE_CONFIG.name} description={SITE_CONFIG.description}>
   <section class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">Hermandad de roleplay · Fase pública</p>
-      <h1>El silencio también dicta sentencias.</h1>
+      <p class="eyebrow">Roleplay Guild · Public Phase</p>
+      <h1>Silence passes judgment as sharply as steel.</h1>
       <p class="hero-lead">
-        {SITE_CONFIG.name} es un gremio de roleplay centrado en intriga, infiltración y contratos
-        con consecuencias narrativas. Explora nuestro lore, conoce el código y únete a la próxima
-        vigilia.
+        {SITE_CONFIG.name} is a roleplay guild focused on intrigue, infiltration, and contracts with
+        lasting narrative consequences. Explore our lore, read the code, and join the next vigil.
       </p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="/como-unirse">
-          Cómo unirse
+          How to Join
         </a>
         <a class="btn btn--ghost" href="/lore">
-          Leer el lore
+          Read the Lore
         </a>
       </div>
     </div>
@@ -35,33 +34,33 @@ const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2
     <div class="container">
       <div class="grid">
         <article class="card card--accent">
-          <span class="badge badge--gold">Archivo</span>
-          <h2>Lore del gremio</h2>
+          <span class="badge badge--gold">Archive</span>
+          <h2>Guild Lore</h2>
           <p>
-            {loreCount} crónicas publicadas sobre el origen de la orden, sus círculos internos y el
-            equilibrio que sostiene en las sombras.
+            {loreCount} published chronicles detailing the origins of the order, its inner circles,
+            and the balance it keeps in the shadows.
           </p>
-          <a href="/lore">Explorar crónicas →</a>
+          <a href="/lore">Explore chronicles →</a>
         </article>
 
         <article class="card card--accent">
-          <span class="badge badge--crimson">Código</span>
-          <h2>Reglas y Credo</h2>
+          <span class="badge badge--crimson">Code</span>
+          <h2>Rules &amp; Creed</h2>
           <p>
-            {reglasCount} apartados claros que separan la convivencia fuera de rol (OOC) de las
-            leyes internas de interpretación (IC).
+            {reglasCount} clear sections separating out-of-character (OOC) expectations from the
+            in-character (IC) laws of the guild.
           </p>
-          <a href="/reglas">Leer reglas →</a>
+          <a href="/reglas">Read rules →</a>
         </article>
 
         <article class="card card--accent">
-          <span class="badge">Miembros</span>
-          <h2>Roster activo</h2>
+          <span class="badge">Members</span>
+          <h2>Active Roster</h2>
           <p>
-            {rosterEntries.length} fichas públicas de ejemplo. Conoce rangos, alias y especialidades
-            de quienes sostienen la red.
+            {rosterEntries.length} sample public dossiers. Meet the ranks, aliases, and specialties
+            of those who sustain the network.
           </p>
-          <a href="/roster">Ver roster →</a>
+          <a href="/roster">View roster →</a>
         </article>
       </div>
     </div>
@@ -71,10 +70,10 @@ const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2
     <div class="container">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Tablón de convocatorias</p>
-          <h2>Eventos recientes y próximos</h2>
+          <p class="eyebrow">Dispatch Board</p>
+          <h2>Recent &amp; Upcoming Events</h2>
         </div>
-        <a href="/eventos">Ver todos →</a>
+        <a href="/eventos">View all →</a>
       </div>
 
       <div class="grid-2">
@@ -96,7 +95,7 @@ const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2
             </div>
             <h3>{evento.data.titulo}</h3>
             <p>{evento.data.resumen}</p>
-            <p class="muted event-location">Ubicación: {evento.data.ubicacion}</p>
+            <p class="muted event-location">Location: {evento.data.ubicacion}</p>
           </article>
         ))}
       </div>

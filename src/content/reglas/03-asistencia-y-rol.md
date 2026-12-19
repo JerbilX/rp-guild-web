@@ -1,10 +1,10 @@
 ---
-titulo: Asistencia y Rol de Calidad
-resumen: Expectativas de actividad, fichas y comunicación en Discord.
+titulo: Attendance & Quality Roleplay
+resumen: Expectations around activity, dossiers, and Discord communication.
 orden: 3
 severidad: conducta
 ---
 
-- Mantén avisada a la oficialía si te ausentas por más de dos semanas para cuidar tu lugar en el roster activo.
-- Las escenas de contrato o ascenso se coordinan en los canales correspondientes de Discord para que el cronista pueda registrarlas.
-- No se exige perfección literaria, sino coherencia con la ambientación, ortografía cuidada y apertura para crear tramas en conjunto.
+- Notify an officer if you expect to be away for more than two weeks to keep your place on the active roster.
+- Contract and promotion scenes are coordinated in the appropriate Discord channels so the chronicler can record them.
+- Literary perfection is not required—only consistency with the setting, readable writing, and willingness to build storylines together.

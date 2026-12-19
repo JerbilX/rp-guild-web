@@ -1,12 +1,12 @@
 ---
-titulo: El Juramento de la Primera Sombra
-resumen: Origen mítico de la hermandad tras la caída del último tribunal de la ciudad baja.
+titulo: Oath of the First Shadow
+resumen: Mythic origin of the guild following the fall of the lower city's final tribunal.
 orden: 1
-epoca: Primera Vigilia
+epoca: First Vigil
 ---
 
-Cuando las campanas de bronce callaron sobre el distrito de las cenizas, tres mensajeros sin estandarte se reunieron en la cripta inundada bajo el mercado viejo. No buscaban tronos ni banderas, sino un límite para quienes gobernaban sin rendir cuentas.
+When the bronze bells fell silent above the Ash District, three bannerless messengers gathered inside the flooded crypt beneath the old market. They sought neither thrones nor flags—only a reckoning for those who ruled without answering to anyone.
 
-> «No vendemos caos. Vendemos el silencio preciso que evita una guerra.»
+> “We do not sell chaos. We sell the precise silence that prevents a war.”
 
-De aquel pacto nació **La Hoja Velada**. Cada contrato se evalúa por su peso en la balanza de la ciudad, nunca solo por el oro ofrecido. Quien firma un encargo acepta que su propio nombre quede escrito en el archivo secreto de los cronistas.
+From that pact, **Sentinel Black Candle** was born. Every contract is weighed on the scales of the city, never by gold alone. Whoever seals a commission accepts that their own name will be inked into the secret ledger of the chroniclers.

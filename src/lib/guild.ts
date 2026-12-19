@@ -12,21 +12,21 @@ export interface EventEntry {
 }
 
 export const EVENT_STATUS_LABELS: Record<EventEntry['data']['estado'], string> = {
-  proximo: 'Próximo',
-  'en-curso': 'En curso',
-  finalizado: 'Finalizado',
+  proximo: 'Upcoming',
+  'en-curso': 'Ongoing',
+  finalizado: 'Completed',
 };
 
 export const RULE_SEVERITY_LABELS = {
-  obligatoria: 'Obligatoria',
-  conducta: 'Conducta',
-  interpretacion: 'Interpretación',
+  obligatoria: 'Mandatory',
+  conducta: 'Conduct',
+  interpretacion: 'Roleplay',
 } as const;
 
 export const ROSTER_STATUS_LABELS = {
-  activo: 'Activo',
-  ausente: 'Ausente',
-  desaparecido: 'Desaparecido',
+  activo: 'Active',
+  ausente: 'Away',
+  desaparecido: 'Missing',
 } as const;
 
 export function sortByOrder<T extends OrderedEntry>(entries: readonly T[]): T[] {
@@ -37,7 +37,7 @@ export function sortEventsByDate<T extends EventEntry>(entries: readonly T[]): T
   return [...entries].sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
 }
 
-export function formatEventDate(date: Date, locale = 'es-ES'): string {
+export function formatEventDate(date: Date, locale = 'en-US'): string {
   if (Number.isNaN(date.getTime())) {
     throw new Error(`Invalid event date received in formatEventDate: ${String(date)}`);
   }

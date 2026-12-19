@@ -1,6 +1,8 @@
 # rp-guild-web
 
-Web pública de **La Hoja Velada**, gremio de roleplay de asesinos.
+Web pública de **Sentinel Black Candle**, gremio de roleplay de asesinos.
+
+> **Idioma del sitio:** Todo el contenido público, la interfaz y el contenido editorial (`src/content/**`) deben escribirse **exclusivamente en inglés** (ver `AGENTS.md`).
 
 En **Fase 1** es un sitio **estático, informativo y rápido** construido con **Astro 7**, TypeScript estricto, Content Collections en Markdown/Zod y CSS plano con estética oscura.
 

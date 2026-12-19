@@ -4,20 +4,20 @@ export interface NavItem {
 }
 
 export const SITE_CONFIG = {
-  name: 'La Hoja Velada',
-  tagline: 'Hermandad de Roleplay de Asesinos',
+  name: 'Sentinel Black Candle',
+  tagline: 'Roleplay Guild of Assassins',
   description:
-    'Crónicas, código, miembros y eventos de La Hoja Velada, gremio de roleplay de asesinos.',
-  discordInviteUrl: 'https://discord.gg/tu-invitacion-aqui',
-  locale: 'es_ES',
+    'Chronicles, code, members, and events of Sentinel Black Candle, a roleplay guild of assassins.',
+  discordInviteUrl: 'https://discord.gg/your-invite-here',
+  locale: 'en-US',
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Inicio', href: '/' },
+  { label: 'Home', href: '/' },
   { label: 'Lore', href: '/lore' },
-  { label: 'Reglas', href: '/reglas' },
+  { label: 'Rules', href: '/reglas' },
   { label: 'Roster', href: '/roster' },
-  { label: 'Eventos', href: '/eventos' },
-  { label: 'Cómo unirse', href: '/como-unirse' },
-  { label: 'Galería', href: '/galeria' },
+  { label: 'Events', href: '/eventos' },
+  { label: 'How to Join', href: '/como-unirse' },
+  { label: 'Gallery', href: '/galeria' },
 ];

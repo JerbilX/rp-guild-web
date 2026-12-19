@@ -1,14 +1,14 @@
 ---
-titulo: Las Tres Casas del Velo
-resumen: División funcional entre información, ejecución sigilosa y cobertura diplomática.
+titulo: The Three Houses of the Candle
+resumen: Functional division between intelligence, silent execution, and diplomatic cover.
 orden: 2
-epoca: Era del Eclipse
+epoca: Age of the Eclipse
 ---
 
-Para sobrevivir a las purgas de la guardia, la orden abandonó las fortalezas visibles y se organizó en tres círculos complementarios:
+To survive the purges of the watch, the order abandoned visible fortresses and reorganized into three complementary circles:
 
-- **Los Ojos de Cera:** recopilan rumores, correspondencia sellada y rutas de caravanas antes de que exista un contrato.
-- **Las Hojas Silentes:** ejecutan las operaciones en campo con el mínimo rastro posible.
-- **Los Escribas de Ceniza:** resguardan el archivo, falsifican salvoconductos y mantienen la neutralidad con las tabernas aliadas.
+- **The Wax Eyes:** gather rumors, sealed correspondence, and caravan routes long before a contract is drafted.
+- **The Silent Blades:** execute field operations while leaving the faintest possible trace.
+- **The Ash Scribes:** safeguard the archive, forge safe-conducts, and maintain neutrality with allied taverns.
 
-Ningún iniciado conoce a más de dos miembros fuera de su propia célula hasta haber completado su primera prueba bajo juramento.
+No initiate knows more than two members outside their own cell until they complete their first trial under oath.

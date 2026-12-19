@@ -1,10 +1,10 @@
 ---
 nombre: Veyra Dask
-alias: La Aguja Gris
-rango: Sombra Mayor
-especialidad: Diplomacia en sombra y venenos
+alias: The Grey Needle
+rango: High Shadow
+especialidad: Shadow diplomacy and poisons
 estado: activo
 orden: 1
 ---
 
-Antigua archivera de la corte que desapareció durante el incendio de la biblioteca central. Coordina el Consejo y aprueba los contratos mayores.
+Former court archivist who vanished during the central library fire. Coordinates the Council and approves major contracts.

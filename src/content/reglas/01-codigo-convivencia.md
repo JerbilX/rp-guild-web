@@ -1,12 +1,12 @@
 ---
-titulo: Código de Conducta y Convivencia
-resumen: Respeto fuera de personaje (OOC), consentimiento y límites claros en el roleplay.
+titulo: Code of Conduct & Community Rules
+resumen: Out-of-character (OOC) respect, consent, and clear boundaries in roleplay.
 orden: 1
 severidad: obligatoria
 ---
 
-El roleplay oscuro se sostiene en la confianza entre jugadores. Estas normas aplican **siempre** tanto en eventos oficiales como en escenas privadas:
+Dark roleplay relies on trust between players. These standards apply **at all times**, both in official events and in private scenes:
 
-1. **Separación IC / OOC:** Los conflictos entre personajes nunca se trasladan al trato personal fuera de rol.
-2. **Consentimiento y líneas rojas:** Temas sensibles, secuestros prolongados o muertes definitivas de personaje requieren acuerdo previo OOC entre las partes involucradas.
-3. **Cero metagaming y powergaming:** No utilices información obtenida fuera de rol para obtener ventaja, ni fuerces acciones sobre el personaje de otro jugador sin darle margen de reacción.
+1. **IC / OOC Separation:** Conflicts between characters never carry over into personal treatment out of character.
+2. **Consent & Red Lines:** Sensitive themes, prolonged captures, or permanent character deaths require prior OOC agreement between all players involved.
+3. **No Metagaming or Powergaming:** Do not use out-of-character knowledge for advantage, and do not force outcomes onto another player's character without giving them room to react.

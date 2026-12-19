@@ -14,13 +14,13 @@ const renderedEntries = await Promise.all(
 ---
 
 <BaseLayout
-  title="Lore del gremio"
-  description="Crónicas, orígenes y estructura secreta de La Hoja Velada."
+  title="Guild Lore"
+  description="Chronicles, origins, and secret structure of Sentinel Black Candle."
 >
   <PageHeader
-    eyebrow="Archivo de los escribas"
-    title="Lore del gremio"
-    description="Estas crónicas se mantienen en archivos Markdown dentro de src/content/lore/ para que puedan editarse sin modificar código."
+    eyebrow="Archive of the Scribes"
+    title="Guild Lore"
+    description="These chronicles are maintained as Markdown files in src/content/lore/ so they can be edited without touching code."
   />
 
   <section class="section">
@@ -29,7 +29,7 @@ const renderedEntries = await Promise.all(
         <article class="card card--accent lore-article" id={entry.id}>
           <header class="lore-header">
             <div class="lore-meta">
-              <span class="badge badge--gold">Capítulo {entry.data.orden}</span>
+              <span class="badge badge--gold">Chapter {entry.data.orden}</span>
               {entry.data.epoca && <span class="muted">{entry.data.epoca}</span>}
             </div>
             <h2>{entry.data.titulo}</h2>

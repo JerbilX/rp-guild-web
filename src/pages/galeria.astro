@@ -4,36 +4,36 @@ import PageHeader from '../components/PageHeader.astro';
 
 const galleryItems = [
   {
-    title: 'La Cripta del Puerto Viejo',
-    caption: 'Espacio reservado para captura de sede o reunión trimestral.',
-    tag: 'Escenario',
+    title: 'The Old Harbor Crypt',
+    caption: 'Reserved slot for a guild hall screenshot or quarterly gathering.',
+    tag: 'Location',
   },
   {
-    title: 'Juramento de la Primera Sombra',
-    caption: 'Espacio reservado para escena ceremonial de iniciación.',
-    tag: 'Ceremonia',
+    title: 'Oath of the First Shadow',
+    caption: 'Reserved slot for a ceremonial initiation scene.',
+    tag: 'Ceremony',
   },
   {
-    title: 'El Archivo de los Tres Sellos',
-    caption: 'Espacio reservado para ilustraciones o capturas de contrato.',
-    tag: 'Operación',
+    title: 'The Three Seals Archive',
+    caption: 'Reserved slot for artwork or contract screenshots.',
+    tag: 'Operation',
   },
   {
-    title: 'Blasón de La Hoja Velada',
-    caption: 'Espacio reservado para arte oficial y variantes de estandarte.',
-    tag: 'Identidad',
+    title: 'Crest of Sentinel Black Candle',
+    caption: 'Reserved slot for official artwork and banner variants.',
+    tag: 'Identity',
   },
 ];
 ---
 
 <BaseLayout
-  title="Galería"
-  description="Capturas de escenas, ilustraciones y emblemas de La Hoja Velada."
+  title="Gallery"
+  description="Scene screenshots, artwork, and emblems of Sentinel Black Candle."
 >
   <PageHeader
-    eyebrow="Archivo visual"
-    title="Galería"
-    description="Placeholders visuales listos para reemplazarse por capturas e ilustraciones reales guardadas en public/galeria/."
+    eyebrow="Visual Archive"
+    title="Gallery"
+    description="Visual placeholders ready to be replaced with real screenshots and artwork stored in public/galeria/."
   />
 
   <section class="section">
@@ -41,11 +41,11 @@ const galleryItems = [
       <div class="grid-2">
         {galleryItems.map((item) => (
           <figure class="card gallery-item">
-            <div class="gallery-frame" role="img" aria-label={`Imagen pendiente: ${item.title}`}>
+            <div class="gallery-frame" role="img" aria-label={`Pending image: ${item.title}`}>
               <span class="gallery-sigil" aria-hidden="true">
                 ✦
               </span>
-              <span class="gallery-label">Imagen pendiente</span>
+              <span class="gallery-label">Image pending</span>
             </div>
             <figcaption class="gallery-caption">
               <span class="badge badge--gold">{item.tag}</span>
