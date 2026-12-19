@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { RULE_SEVERITY_LABELS, sortByOrder } from '../lib/guild';
+
+const entries = sortByOrder(await getCollection('reglas'));
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<BaseLayout title="Reglas" description="Código de convivencia OOC y Credo interno IC del gremio.">
+  <PageHeader
+    eyebrow="Código de la hermandad"
+    title="Reglas y Credo"
+    description="Todo aspirante debe leer y aceptar estas normas antes de ingresar. El contenido vive en archivos Markdown en src/content/reglas/."
+  />
+
+  <section class="section">
+    <div class="container rules-list">
+      {renderedEntries.map(({ entry, Content }) => (
+        <article class="card rule-card" id={entry.id}>
+          <div class="rule-meta">
+            <span
+              class:list={[
+                'badge',
+                entry.data.severidad === 'obligatoria' && 'badge--crimson',
+                entry.data.severidad === 'interpretacion' && 'badge--gold',
+              ]}
+            >
+              {RULE_SEVERITY_LABELS[entry.data.severidad]}
+            </span>
+            <span class="muted">Sección {entry.data.orden}</span>
+          </div>
+          <h2>{entry.data.titulo}</h2>
+          <p class="rule-summary">{entry.data.resumen}</p>
+          <div class="prose">
+            <Content />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .rule-card {
+    padding: var(--space-6);
+  }
+
+  .rule-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: 0.88rem;
+  }
+
+  .rule-card h2 {
+    margin-bottom: 0;
+  }
+
+  .rule-summary {
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+  }
+</style>

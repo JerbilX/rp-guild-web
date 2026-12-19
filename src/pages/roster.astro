@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { ROSTER_STATUS_LABELS, sortByOrder } from '../lib/guild';
+
+const entries = sortByOrder(await getCollection('roster'));
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<BaseLayout
+  title="Roster"
+  description="Miembros, rangos y especialidades públicas de La Hoja Velada."
+>
+  <PageHeader
+    eyebrow="Registro de sombras"
+    title="Roster y Miembros"
+    description="Fichas públicas de ejemplo administradas desde src/content/roster/. En Fase 2 estas fichas evolucionarán hacia cuentas con múltiples personajes."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {renderedEntries.map(({ entry, Content }) => (
+          <article class="card card--accent member-card">
+            <div class="member-badges">
+              <span class="badge badge--gold">{entry.data.rango}</span>
+              <span class:list={['badge', entry.data.estado === 'activo' && 'badge--crimson']}>
+                {ROSTER_STATUS_LABELS[entry.data.estado]}
+              </span>
+            </div>
+            <div>
+              <h2>{entry.data.nombre}</h2>
+              <p class="member-alias">Alias: «{entry.data.alias}»</p>
+            </div>
+            <p class="member-spec">
+              <strong>Especialidad:</strong> {entry.data.especialidad}
+            </p>
+            <div class="prose member-bio">
+              <Content />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .member-card h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .member-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .member-alias {
+    color: var(--accent-gold);
+    font-style: italic;
+    margin-bottom: 0;
+  }
+
+  .member-spec {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-bottom: 0;
+  }
+
+  .member-bio {
+    font-size: 0.95rem;
+  }
+</style>
