@@ -103,5 +103,8 @@ describe('build smoke test', () => {
     const joinHtml = readFileSync(join(DIST_DIR, 'como-unirse/index.html'), 'utf8');
     expect(joinHtml).toContain('https://discord.gg/quyzhSC847');
     expect(joinHtml).not.toContain('your-invite-here');
+
+    const indexHtml = readFileSync(join(DIST_DIR, 'index.html'), 'utf8');
+    expect(indexHtml).toContain('Hammerfell Sanctuary of the Dark Brotherhood');
   });
 });
