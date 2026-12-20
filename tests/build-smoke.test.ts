@@ -96,5 +96,9 @@ describe('build smoke test', () => {
     expect(reglasHtml).toContain('2nd Era, Year 589');
     expect(reglasHtml).toContain('Blade of Woe');
     expect(reglasHtml).not.toContain('Three Houses of the Candle');
+
+    const joinHtml = readFileSync(join(DIST_DIR, 'como-unirse/index.html'), 'utf8');
+    expect(joinHtml).toContain('https://discord.gg/quyzhSC847');
+    expect(joinHtml).not.toContain('your-invite-here');
   });
 });
