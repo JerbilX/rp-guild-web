@@ -129,6 +129,14 @@ const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 16%,
+      #000 84%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
   }
 
   .hero-media img {
@@ -136,55 +144,35 @@ const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2
     height: 100%;
     object-fit: cover;
     object-position: center;
-    opacity: 0.32;
-  }
-
-  .hero-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(
-        90deg,
-        var(--bg-canvas) 0%,
-        rgba(10, 11, 13, 0.65) 45%,
-        rgba(10, 11, 13, 0.25) 100%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(10, 11, 13, 0.45) 0%,
-        transparent 20%,
-        transparent 80%,
-        var(--bg-canvas) 100%
-      );
+    opacity: 0.3;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 40%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 40%, #000 100%);
   }
 
   @media (min-width: 900px) {
     .hero-media {
       left: auto;
-      width: clamp(32rem, 56vw, 58rem);
+      width: clamp(34rem, 62vw, 64rem);
     }
 
     .hero-media img {
-      opacity: 0.88;
-    }
-
-    .hero-media::after {
-      background:
-        linear-gradient(
-          90deg,
-          var(--bg-canvas) 0%,
-          rgba(10, 11, 13, 0.72) 18%,
-          rgba(10, 11, 13, 0.12) 45%,
-          rgba(10, 11, 13, 0.35) 100%
-        ),
-        linear-gradient(
-          180deg,
-          rgba(10, 11, 13, 0.35) 0%,
-          transparent 18%,
-          transparent 82%,
-          var(--bg-canvas) 100%
-        );
+      opacity: 0.92;
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.15) 16%,
+        rgba(0, 0, 0, 0.65) 36%,
+        #000 58%,
+        #000 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.15) 16%,
+        rgba(0, 0, 0, 0.65) 36%,
+        #000 58%,
+        #000 100%
+      );
     }
   }
 
