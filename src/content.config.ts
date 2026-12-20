@@ -46,4 +46,13 @@ const roster = defineCollection({
   }),
 });
 
-export const collections = { lore, reglas, eventos, roster };
+const ranks = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/ranks' }),
+  schema: z.object({
+    name: z.string().min(1),
+    orden: z.number().int().positive(),
+    requirements: z.array(z.string().min(1)).default([]),
+  }),
+});
+
+export const collections = { lore, reglas, eventos, roster, ranks };
