@@ -31,7 +31,7 @@ describe('build smoke test', () => {
       expect(html).toContain('Sentinel Black Candle');
     }
 
-    expect(existsSync(join(DIST_DIR, 'favicon.svg'))).toBe(true);
+    expect(existsSync(join(DIST_DIR, 'guild-icon.png'))).toBe(true);
   });
 
   it('renderiza los 7 rangos de la Dark Brotherhood en /roster sin valores HP', () => {
@@ -86,6 +86,10 @@ describe('build smoke test', () => {
     expect(rosterHtml).not.toContain('Tomas Kael');
     expect(rosterHtml).not.toContain('Sela Orren');
     expect(rosterHtml).toContain('Matron');
+    expect(rosterHtml).toContain('Askaros Bloodhowl, Madame Red');
+    expect(rosterHtml).not.toContain('Ashrose');
+    expect(rosterHtml).toContain('Quintus Valerius');
+    expect(rosterHtml).not.toContain('Velarius');
 
     const loreHtml = readFileSync(join(DIST_DIR, 'lore/index.html'), 'utf8');
     expect(loreHtml).toContain('Gold Coast Sanctuary');
@@ -108,5 +112,6 @@ describe('build smoke test', () => {
 
     const indexHtml = readFileSync(join(DIST_DIR, 'index.html'), 'utf8');
     expect(indexHtml).toContain('Hammerfell Sanctuary of the Dark Brotherhood');
+    expect(indexHtml).toContain('swear to uphold the 5 Tenets');
   });
 });
