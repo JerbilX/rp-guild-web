@@ -85,9 +85,11 @@ describe('build smoke test', () => {
     expect(rosterHtml).not.toContain('Veyra Dask');
     expect(rosterHtml).not.toContain('Tomas Kael');
     expect(rosterHtml).not.toContain('Sela Orren');
+    expect(rosterHtml).toContain('Matron');
 
     const loreHtml = readFileSync(join(DIST_DIR, 'lore/index.html'), 'utf8');
     expect(loreHtml).toContain('Gold Coast Sanctuary');
+    expect(loreHtml).toMatch(/Alik(?:&#39;|'|’)r Desert/);
     expect(loreHtml).toContain('Five Tenets');
     expect(loreHtml).toContain('Sithis');
     expect(loreHtml).toContain('Decree of the Black Hand');
