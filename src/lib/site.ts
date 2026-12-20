@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   tagline: 'Roleplay Guild of Assassins',
   description:
     'Chronicles, code, members, and events of Sentinel Black Candle, a roleplay guild of assassins.',
-  discordInviteUrl: 'https://discord.gg/your-invite-here',
+  discordInviteUrl: 'https://discord.gg/quyzhSC847',
   locale: 'en-US',
 } as const;
 
