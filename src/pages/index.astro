@@ -12,6 +12,16 @@ const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2
 
 <BaseLayout title={SITE_CONFIG.name} description={SITE_CONFIG.description}>
   <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <img
+        src="/hero-sanctuary.webp"
+        alt=""
+        width="640"
+        height="360"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
     <div class="container hero-inner">
       <p class="eyebrow">Hammerfell Sanctuary of the Dark Brotherhood</p>
       <h1>Silence passes judgment as sharply as steel.</h1>
@@ -107,12 +117,80 @@ const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2
 
 <style>
   .hero {
+    position: relative;
+    overflow: hidden;
     padding-block: clamp(4rem, 9vw, 6.5rem);
     border-bottom: 1px solid var(--border-subtle);
     background: radial-gradient(circle at 75% 20%, rgba(194, 54, 68, 0.16), transparent 50%);
   }
 
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.32;
+  }
+
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        var(--bg-canvas) 0%,
+        rgba(10, 11, 13, 0.65) 45%,
+        rgba(10, 11, 13, 0.25) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(10, 11, 13, 0.45) 0%,
+        transparent 20%,
+        transparent 80%,
+        var(--bg-canvas) 100%
+      );
+  }
+
+  @media (min-width: 900px) {
+    .hero-media {
+      left: auto;
+      width: clamp(32rem, 56vw, 58rem);
+    }
+
+    .hero-media img {
+      opacity: 0.88;
+    }
+
+    .hero-media::after {
+      background:
+        linear-gradient(
+          90deg,
+          var(--bg-canvas) 0%,
+          rgba(10, 11, 13, 0.72) 18%,
+          rgba(10, 11, 13, 0.12) 45%,
+          rgba(10, 11, 13, 0.35) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(10, 11, 13, 0.35) 0%,
+          transparent 18%,
+          transparent 82%,
+          var(--bg-canvas) 100%
+        );
+    }
+  }
+
   .hero-inner {
+    position: relative;
+    z-index: 1;
     max-width: 50rem;
     margin-inline: 0;
   }
