@@ -118,5 +118,9 @@ describe('build smoke test', () => {
     expect(eventosHtml).toContain('Guild Meeting');
     expect(eventosHtml).toContain('2026-12-23');
     expect(eventosHtml).toContain('7:00 PM US EST');
+    expect(eventosHtml).not.toContain('The Three Seals Archive');
+    expect(eventosHtml).not.toContain('Night of the Unlit Lantern');
+    expect(indexHtml).not.toContain('The Three Seals Archive');
+    expect(indexHtml).not.toContain('Night of the Unlit Lantern');
   });
 });
