@@ -1,0 +1,12 @@
+---
+nombre: Rualy Sharturus
+alias: Askaros "Ashrose" Bloodhowl
+rango: Silencer
+especialidad: Dual-wielding blades, stealth hunting, and close-quarters execution
+estado: activo
+orden: 3
+---
+
+A fierce, 125-year-old warrior with light deep pink eyes and the scent of saffron. Trained in silent movement and twin blades, Rualy treats the hunt as both dance and devotion to Hircine—after spending fifty years as an assassin before returning from a fifty-year hiatus.
+
+Known for her razor-sharp poise and lethal speed, she serves as **Silencer** among the founding members.
