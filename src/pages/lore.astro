@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { sortByOrder } from '../lib/guild';
+
+const entries = sortByOrder(await getCollection('lore'));
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<BaseLayout
+  title="Guild Lore"
+  description="Chronicles, origins, and secret structure of Sentinel Black Candle."
+>
+  <PageHeader
+    eyebrow="Archive of the Scribes"
+    title="Guild Lore"
+    description="These chronicles are maintained as Markdown files in src/content/lore/ so they can be edited without touching code."
+  />
+
+  <section class="section">
+    <div class="container lore-list">
+      {renderedEntries.map(({ entry, Content }) => (
+        <article class="card card--accent lore-article" id={entry.id}>
+          <header class="lore-header">
+            <div class="lore-meta">
+              <span class="badge badge--gold">Chapter {entry.data.orden}</span>
+              {entry.data.epoca && <span class="muted">{entry.data.epoca}</span>}
+            </div>
+            <h2>{entry.data.titulo}</h2>
+            <p class="lore-summary">{entry.data.resumen}</p>
+          </header>
+          <div class="prose">
+            <Content />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lore-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .lore-article {
+    padding: var(--space-6);
+  }
+
+  .lore-header {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+
+  .lore-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    font-size: 0.9rem;
+  }
+
+  .lore-header h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .lore-summary {
+    margin-bottom: 0;
+    color: var(--text-muted);
+  }
+</style>

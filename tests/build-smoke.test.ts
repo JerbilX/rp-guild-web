@@ -1,0 +1,104 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const DIST_DIR = join(process.cwd(), 'dist');
+
+const EXPECTED_PAGES = [
+  'index.html',
+  'lore/index.html',
+  'reglas/index.html',
+  'roster/index.html',
+  'eventos/index.html',
+  'como-unirse/index.html',
+  'galeria/index.html',
+];
+
+describe('build smoke test', () => {
+  it('genera todas las páginas estáticas esperadas en dist/', () => {
+    expect(
+      existsSync(DIST_DIR),
+      `No existe ${DIST_DIR}. Ejecutá "npm run build" antes del smoke test.`,
+    ).toBe(true);
+
+    for (const relPath of EXPECTED_PAGES) {
+      const fullPath = join(DIST_DIR, relPath);
+      expect(existsSync(fullPath), `Falta página generada: ${fullPath}`).toBe(true);
+
+      const html = readFileSync(fullPath, 'utf8');
+      expect(html).toContain('<main id="contenido">');
+      expect(html).toContain('lang="en"');
+      expect(html).toContain('Sentinel Black Candle');
+    }
+
+    expect(existsSync(join(DIST_DIR, 'favicon.svg'))).toBe(true);
+  });
+
+  it('renderiza los 7 rangos de la Dark Brotherhood en /roster sin valores HP', () => {
+    const rosterHtml = readFileSync(join(DIST_DIR, 'roster/index.html'), 'utf8');
+    const ranksStart = rosterHtml.indexOf('<ol class="ranks-list');
+    expect(
+      ranksStart,
+      'Falta la lista <ol class="ranks-list"> en roster/index.html',
+    ).toBeGreaterThan(-1);
+    const ranksHtml = rosterHtml.slice(ranksStart);
+    const expectedRanks = [
+      'New Blade',
+      'Murderer',
+      'Slayer',
+      'Eliminator',
+      'Assassin',
+      'Executioner',
+      'Silencer',
+    ];
+
+    let lastIndex = -1;
+    for (const rankName of expectedRanks) {
+      const idx = ranksHtml.indexOf(rankName, lastIndex + 1);
+      expect(
+        idx,
+        `Falta o está desordenado el rango ${rankName} en roster/index.html`,
+      ).toBeGreaterThan(lastIndex);
+      lastIndex = idx;
+    }
+
+    expect(ranksHtml).toMatch(/Night Mother[’']s Kin/);
+    expect(ranksHtml).toMatch(/Night Mother[’']s Rest/);
+    expect(ranksHtml).toContain('Guild member for at least one month (30 days)');
+    expect(rosterHtml).not.toMatch(/\b\d+\s*HP\b/);
+  });
+
+  it('renderiza los 5 fundadores con sus rangos confirmados y lore real de Discord', () => {
+    const rosterHtml = readFileSync(join(DIST_DIR, 'roster/index.html'), 'utf8');
+    const expectedFounders = [
+      ['Bentaan', 'Speaker'],
+      ['Jakeem Al-Abah', 'Dark Executioner'],
+      ['Rualy Sharturus', 'Silencer'],
+      ['Xander Jiv', 'Executioner'],
+      ['Ja&#39;virro', 'Assassin'],
+    ];
+
+    for (const [name, rank] of expectedFounders) {
+      expect(rosterHtml, `Falta fundador ${name} en /roster`).toContain(name);
+      expect(rosterHtml, `Falta rango ${rank} en /roster`).toContain(rank);
+    }
+    expect(rosterHtml).not.toContain('Veyra Dask');
+    expect(rosterHtml).not.toContain('Tomas Kael');
+    expect(rosterHtml).not.toContain('Sela Orren');
+
+    const loreHtml = readFileSync(join(DIST_DIR, 'lore/index.html'), 'utf8');
+    expect(loreHtml).toContain('Gold Coast Sanctuary');
+    expect(loreHtml).toContain('Five Tenets');
+    expect(loreHtml).toContain('Sithis');
+    expect(loreHtml).not.toContain('Ash District');
+
+    const reglasHtml = readFileSync(join(DIST_DIR, 'reglas/index.html'), 'utf8');
+    expect(reglasHtml).toContain('2nd Era, Year 589');
+    expect(reglasHtml).toContain('Blade of Woe');
+    expect(reglasHtml).not.toContain('Three Houses of the Candle');
+
+    const joinHtml = readFileSync(join(DIST_DIR, 'como-unirse/index.html'), 'utf8');
+    expect(joinHtml).toContain('https://discord.gg/quyzhSC847');
+    expect(joinHtml).not.toContain('your-invite-here');
+  });
+});

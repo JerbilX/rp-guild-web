@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const galleryItems = [
+  {
+    title: 'The Old Harbor Crypt',
+    caption: 'Reserved slot for a guild hall screenshot or quarterly gathering.',
+    tag: 'Location',
+  },
+  {
+    title: 'Oath of the First Shadow',
+    caption: 'Reserved slot for a ceremonial initiation scene.',
+    tag: 'Ceremony',
+  },
+  {
+    title: 'The Three Seals Archive',
+    caption: 'Reserved slot for artwork or contract screenshots.',
+    tag: 'Operation',
+  },
+  {
+    title: 'Crest of Sentinel Black Candle',
+    caption: 'Reserved slot for official artwork and banner variants.',
+    tag: 'Identity',
+  },
+];
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Scene screenshots, artwork, and emblems of Sentinel Black Candle."
+>
+  <PageHeader
+    eyebrow="Visual Archive"
+    title="Gallery"
+    description="Visual placeholders ready to be replaced with real screenshots and artwork stored in public/galeria/."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {galleryItems.map((item) => (
+          <figure class="card gallery-item">
+            <div class="gallery-frame" role="img" aria-label={`Pending image: ${item.title}`}>
+              <span class="gallery-sigil" aria-hidden="true">
+                ✦
+              </span>
+              <span class="gallery-label">Image pending</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="badge badge--gold">{item.tag}</span>
+              <h2>{item.title}</h2>
+              <p>{item.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .gallery-item {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .gallery-frame {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    background:
+      linear-gradient(145deg, rgba(194, 54, 68, 0.16), transparent 55%),
+      radial-gradient(circle at 30% 70%, rgba(201, 169, 110, 0.14), transparent 50%),
+      var(--bg-elevated);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .gallery-sigil {
+    font-size: 1.75rem;
+    color: var(--accent-gold);
+  }
+
+  .gallery-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .gallery-caption {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .gallery-caption h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0;
+  }
+
+  .gallery-caption p {
+    margin-bottom: 0;
+  }
+</style>

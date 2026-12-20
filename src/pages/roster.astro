@@ -1,0 +1,185 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { ROSTER_STATUS_LABELS, sortByOrder } from '../lib/guild';
+
+const entries = sortByOrder(await getCollection('roster'));
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+
+const rankEntries = sortByOrder(await getCollection('ranks'));
+const renderedRanks = await Promise.all(
+  rankEntries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<BaseLayout
+  title="Roster"
+  description="Public members, ranks, and specialties of Sentinel Black Candle."
+>
+  <PageHeader
+    eyebrow="Registry of Shadows"
+    title="Roster & Members"
+    description="Founding members and public dossiers managed from src/content/roster/. In Phase 2 these profiles will evolve into user accounts with multiple characters."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {renderedEntries.map(({ entry, Content }) => (
+          <article class="card card--accent member-card">
+            <div class="member-badges">
+              <span class="badge badge--gold">{entry.data.rango}</span>
+              <span class:list={['badge', entry.data.estado === 'activo' && 'badge--crimson']}>
+                {ROSTER_STATUS_LABELS[entry.data.estado]}
+              </span>
+            </div>
+            <div>
+              <h2>{entry.data.nombre}</h2>
+              <p class="member-alias">Alias: “{entry.data.alias}”</p>
+            </div>
+            <p class="member-spec">
+              <strong>Specialty:</strong> {entry.data.especialidad}
+            </p>
+            <div class="prose member-bio">
+              <Content />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ranks-heading">
+    <div class="container">
+      <hr class="divider" />
+      <header class="ranks-header">
+        <p class="eyebrow">Path of the Blade</p>
+        <h2 id="ranks-heading">Dark Brotherhood Ranks</h2>
+        <p class="ranks-intro">
+          The seven ranks of progression within Night Mother&apos;s Kin, from New Blade to Silencer,
+          managed from <code>src/content/ranks/</code>.
+        </p>
+      </header>
+
+      <ol class="ranks-list">
+        {renderedRanks.map(({ entry, Content }) => (
+          <li class="card card--accent rank-card">
+            <div class="rank-heading">
+              <span class="badge badge--gold">Rank {entry.data.orden}</span>
+              <h3>{entry.data.name}</h3>
+            </div>
+            <div class="prose rank-description">
+              <Content />
+            </div>
+            {entry.data.requirements.length > 0 && (
+              <div class="rank-requirements">
+                <p class="rank-requirements-label">Requirements</p>
+                <ul class="prose">
+                  {entry.data.requirements.map((requirement) => (
+                    <li>{requirement}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .member-card h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .member-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .member-alias {
+    color: var(--accent-gold);
+    font-style: italic;
+    margin-bottom: 0;
+  }
+
+  .member-spec {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-bottom: 0;
+  }
+
+  .member-bio {
+    font-size: 0.95rem;
+  }
+
+  .ranks-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .ranks-header h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .ranks-intro {
+    max-width: var(--measure);
+    margin-bottom: 0;
+  }
+
+  .ranks-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .rank-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .rank-heading h3 {
+    margin-bottom: 0;
+    font-size: 1.35rem;
+  }
+
+  .rank-description {
+    max-width: none;
+    font-size: 0.95rem;
+  }
+
+  .rank-requirements {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .rank-requirements-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+  }
+
+  .rank-requirements ul {
+    margin-bottom: 0;
+    font-size: 0.92rem;
+  }
+</style>

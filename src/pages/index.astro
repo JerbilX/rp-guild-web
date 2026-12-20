@@ -1,0 +1,163 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../lib/site';
+import { EVENT_STATUS_LABELS, formatEventDate, sortByOrder, sortEventsByDate } from '../lib/guild';
+
+const loreCount = (await getCollection('lore')).length;
+const reglasCount = (await getCollection('reglas')).length;
+const rosterEntries = sortByOrder(await getCollection('roster'));
+const latestEvents = sortEventsByDate(await getCollection('eventos')).slice(0, 2);
+---
+
+<BaseLayout title={SITE_CONFIG.name} description={SITE_CONFIG.description}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Roleplay Guild · Public Phase</p>
+      <h1>Silence passes judgment as sharply as steel.</h1>
+      <p class="hero-lead">
+        {SITE_CONFIG.name} is a roleplay guild focused on intrigue, infiltration, and contracts with
+        lasting narrative consequences. Explore our lore, read the code, and join the next vigil.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/como-unirse">
+          How to Join
+        </a>
+        <a class="btn btn--ghost" href="/lore">
+          Read the Lore
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <article class="card card--accent">
+          <span class="badge badge--gold">Archive</span>
+          <h2>Guild Lore</h2>
+          <p>
+            {loreCount} published chronicles detailing the origins of the order, its inner circles,
+            and the balance it keeps in the shadows.
+          </p>
+          <a href="/lore">Explore chronicles →</a>
+        </article>
+
+        <article class="card card--accent">
+          <span class="badge badge--crimson">Code</span>
+          <h2>Rules &amp; Creed</h2>
+          <p>
+            {reglasCount} clear sections separating out-of-character (OOC) expectations from the
+            in-character (IC) laws of the guild.
+          </p>
+          <a href="/reglas">Read rules →</a>
+        </article>
+
+        <article class="card card--accent">
+          <span class="badge">Members</span>
+          <h2>Active Roster</h2>
+          <p>
+            {rosterEntries.length} founding public dossiers. Meet the ranks, aliases, and
+            specialties of those who sustain the Sanctuary.
+          </p>
+          <a href="/roster">View roster →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section events-preview">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Dispatch Board</p>
+          <h2>Recent &amp; Upcoming Events</h2>
+        </div>
+        <a href="/eventos">View all →</a>
+      </div>
+
+      <div class="grid-2">
+        {latestEvents.map((evento) => (
+          <article class="card">
+            <div class="event-meta">
+              <span
+                class:list={[
+                  'badge',
+                  evento.data.estado === 'proximo' && 'badge--crimson',
+                  evento.data.estado === 'en-curso' && 'badge--gold',
+                ]}
+              >
+                {EVENT_STATUS_LABELS[evento.data.estado]}
+              </span>
+              <time datetime={evento.data.fecha.toISOString()} class="muted">
+                {formatEventDate(evento.data.fecha)}
+              </time>
+            </div>
+            <h3>{evento.data.titulo}</h3>
+            <p>{evento.data.resumen}</p>
+            <p class="muted event-location">Location: {evento.data.ubicacion}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(4rem, 9vw, 6.5rem);
+    border-bottom: 1px solid var(--border-subtle);
+    background: radial-gradient(circle at 75% 20%, rgba(194, 54, 68, 0.16), transparent 50%);
+  }
+
+  .hero-inner {
+    max-width: 50rem;
+    margin-inline: 0;
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-lead {
+    font-size: 1.15rem;
+    max-width: 56ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .events-preview {
+    padding-top: var(--space-4);
+  }
+
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .section-heading h2 {
+    margin-bottom: 0;
+  }
+
+  .event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.88rem;
+  }
+
+  .event-location {
+    font-size: 0.9rem;
+  }
+</style>

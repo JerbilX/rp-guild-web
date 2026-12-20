@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE_CONFIG } from '../lib/site';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Read the Lore and Rules',
+    text: 'Make sure our dark roleplay tone and out-of-character (OOC) code of conduct match what you are looking for.',
+  },
+  {
+    number: '02',
+    title: 'Join the Discord Server',
+    text: 'Introduce yourself in the welcome channel with your rough availability and the type of character you would like to play.',
+  },
+  {
+    number: '03',
+    title: 'Brief Chat & Initiation Scene',
+    text: 'An officer will meet with you out of character to align expectations and schedule your first scene as an initiate.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Join"
+  description="Steps to apply and join the Sentinel Black Candle Discord server."
+>
+  <PageHeader
+    eyebrow="Recruitment Open"
+    title="How to Join"
+    description="In Phase 1, recruitment is coordinated directly through our Discord server."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {steps.map((step) => (
+          <article class="card card--accent">
+            <span class="badge badge--gold">Step {step.number}</span>
+            <h2>{step.title}</h2>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <hr class="divider" />
+
+      <div class="card cta-card">
+        <div>
+          <p class="eyebrow">Meeting Point</p>
+          <h2>Discord Server</h2>
+          <p>
+            Join our community on Discord to introduce yourself, check upcoming roleplay events, and
+            schedule your initiation session as an Associate.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a
+            class="btn btn--primary"
+            href={SITE_CONFIG.discordInviteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Join Discord
+          </a>
+          <a class="btn btn--ghost" href="/reglas">
+            Review Rules
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cta-card {
+    padding: var(--space-6);
+    border-color: var(--border-accent);
+    background: linear-gradient(135deg, var(--bg-surface), rgba(111, 32, 42, 0.16));
+  }
+
+  @media (min-width: 768px) {
+    .cta-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+  }
+
+  .cta-card code {
+    font-size: 0.9em;
+    color: var(--accent-gold);
+    background-color: var(--bg-canvas);
+    padding: 0.15rem 0.35rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    flex-shrink: 0;
+  }
+</style>
