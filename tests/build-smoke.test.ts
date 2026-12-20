@@ -90,6 +90,9 @@ describe('build smoke test', () => {
     expect(loreHtml).toContain('Gold Coast Sanctuary');
     expect(loreHtml).toContain('Five Tenets');
     expect(loreHtml).toContain('Sithis');
+    expect(loreHtml).toContain('Decree of the Black Hand');
+    expect(loreHtml).toContain('sister Ravila');
+    expect(loreHtml).toContain('Bangkorai border');
     expect(loreHtml).not.toContain('Ash District');
 
     const reglasHtml = readFileSync(join(DIST_DIR, 'reglas/index.html'), 'utf8');
