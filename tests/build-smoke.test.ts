@@ -117,6 +117,6 @@ describe('build smoke test', () => {
     const eventosHtml = readFileSync(join(DIST_DIR, 'eventos/index.html'), 'utf8');
     expect(eventosHtml).toContain('Guild Meeting');
     expect(eventosHtml).toContain('2026-12-23');
-    expect(eventosHtml).toContain('7:30 PM (19:30)');
+    expect(eventosHtml).toContain('7:00 PM US EST');
   });
 });
