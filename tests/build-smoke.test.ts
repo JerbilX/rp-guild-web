@@ -113,5 +113,10 @@ describe('build smoke test', () => {
     const indexHtml = readFileSync(join(DIST_DIR, 'index.html'), 'utf8');
     expect(indexHtml).toContain('Hammerfell Sanctuary of the Dark Brotherhood');
     expect(indexHtml).toContain('swear to uphold the 5 Tenets');
+
+    const eventosHtml = readFileSync(join(DIST_DIR, 'eventos/index.html'), 'utf8');
+    expect(eventosHtml).toContain('Guild Meeting');
+    expect(eventosHtml).toContain('2026-12-23');
+    expect(eventosHtml).toContain('7:30 PM (19:30)');
   });
 });
