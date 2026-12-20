@@ -36,6 +36,12 @@ describe('build smoke test', () => {
 
   it('renderiza los 7 rangos de la Dark Brotherhood en /roster sin valores HP', () => {
     const rosterHtml = readFileSync(join(DIST_DIR, 'roster/index.html'), 'utf8');
+    const ranksStart = rosterHtml.indexOf('<ol class="ranks-list');
+    expect(
+      ranksStart,
+      'Falta la lista <ol class="ranks-list"> en roster/index.html',
+    ).toBeGreaterThan(-1);
+    const ranksHtml = rosterHtml.slice(ranksStart);
     const expectedRanks = [
       'New Blade',
       'Murderer',
@@ -48,7 +54,7 @@ describe('build smoke test', () => {
 
     let lastIndex = -1;
     for (const rankName of expectedRanks) {
-      const idx = rosterHtml.indexOf(rankName, lastIndex + 1);
+      const idx = ranksHtml.indexOf(rankName, lastIndex + 1);
       expect(
         idx,
         `Falta o está desordenado el rango ${rankName} en roster/index.html`,
@@ -56,9 +62,39 @@ describe('build smoke test', () => {
       lastIndex = idx;
     }
 
-    expect(rosterHtml).toMatch(/Night Mother[’']s Kin/);
-    expect(rosterHtml).toMatch(/Night Mother[’']s Rest/);
-    expect(rosterHtml).toContain('Guild member for at least one month (30 days)');
+    expect(ranksHtml).toMatch(/Night Mother[’']s Kin/);
+    expect(ranksHtml).toMatch(/Night Mother[’']s Rest/);
+    expect(ranksHtml).toContain('Guild member for at least one month (30 days)');
     expect(rosterHtml).not.toMatch(/\b\d+\s*HP\b/);
+  });
+
+  it('renderiza los 5 fundadores con sus rangos confirmados y lore real de Discord', () => {
+    const rosterHtml = readFileSync(join(DIST_DIR, 'roster/index.html'), 'utf8');
+    const expectedFounders = [
+      ['Bentaan', 'Speaker'],
+      ['Jakeem Al-Abah', 'Dark Executioner'],
+      ['Rualy Sharturus', 'Silencer'],
+      ['Xander Jiv', 'Executioner'],
+      ['Ja&#39;virro', 'Assassin'],
+    ];
+
+    for (const [name, rank] of expectedFounders) {
+      expect(rosterHtml, `Falta fundador ${name} en /roster`).toContain(name);
+      expect(rosterHtml, `Falta rango ${rank} en /roster`).toContain(rank);
+    }
+    expect(rosterHtml).not.toContain('Veyra Dask');
+    expect(rosterHtml).not.toContain('Tomas Kael');
+    expect(rosterHtml).not.toContain('Sela Orren');
+
+    const loreHtml = readFileSync(join(DIST_DIR, 'lore/index.html'), 'utf8');
+    expect(loreHtml).toContain('Gold Coast Sanctuary');
+    expect(loreHtml).toContain('Five Tenets');
+    expect(loreHtml).toContain('Sithis');
+    expect(loreHtml).not.toContain('Ash District');
+
+    const reglasHtml = readFileSync(join(DIST_DIR, 'reglas/index.html'), 'utf8');
+    expect(reglasHtml).toContain('2nd Era, Year 589');
+    expect(reglasHtml).toContain('Blade of Woe');
+    expect(reglasHtml).not.toContain('Three Houses of the Candle');
   });
 });

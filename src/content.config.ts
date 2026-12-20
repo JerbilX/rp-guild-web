@@ -39,7 +39,17 @@ const roster = defineCollection({
   schema: z.object({
     nombre: z.string().min(1),
     alias: z.string().min(1),
-    rango: z.enum(['High Shadow', 'Silent Blade', 'Initiate']),
+    rango: z.enum([
+      'Speaker',
+      'Dark Executioner',
+      'Silencer',
+      'Executioner',
+      'Assassin',
+      'Eliminator',
+      'Slayer',
+      'Murderer',
+      'New Blade',
+    ]),
     especialidad: z.string().min(1),
     estado: z.enum(['activo', 'ausente', 'desaparecido']),
     orden: z.number().int().positive(),
