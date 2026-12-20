@@ -1,6 +1,6 @@
 ---
 nombre: Bentaan
-alias: Brendhart, Timothy, Benjamin, Velarius
+alias: Brendhart, Timothy, Benjamin, Quintus Valerius
 rango: Speaker
 especialidad: Disguise, infiltration, and silent contract work
 estado: activo

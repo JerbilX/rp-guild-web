@@ -1,6 +1,6 @@
 ---
 nombre: Rualy Sharturus
-alias: Askaros "Ashrose" Bloodhowl
+alias: Askaros Bloodhowl, Madame Red
 rango: Silencer
 especialidad: Dual-wielding blades, stealth hunting, and close-quarters execution
 estado: activo
