@@ -11,3 +11,7 @@
 - **Credentials & IDs:** Stored exclusively outside the repository in `~/.config/discord-lore.env` (`DISCORD_BOT_TOKEN`, `DISCORD_APP_ID`, `DISCORD_GUILD_ID`). Never commit, print, or hardcode these values.
 - **Permissions & capabilities:** Read-only Discord REST API v10 access (`View Channels`, `Read Message History`, `Message Content Intent`). Can list channels/threads and read or export message history, attachments links, and embeds. No write, moderation, or member-list permissions are granted.
 - **Export script:** Use `python3 scripts/export-discord-lore.py` to export lore/editorial channels (plus public active/archived threads and forum posts) to `~/.cache/sentinel-discord-lore/` (or pass a custom output directory as the first argument).
+
+## Release & Promotion Workflow
+
+- **No Carbon review prompts:** Do NOT suggest or offer the optional Carbon review during `dev -> main` promotions in this repository. Promote directly once requested; the Architect will ask explicitly if a Carbon review is ever needed.
