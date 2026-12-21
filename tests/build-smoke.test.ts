@@ -34,39 +34,45 @@ describe('build smoke test', () => {
     expect(existsSync(join(DIST_DIR, 'guild-icon.png'))).toBe(true);
   });
 
-  it('renderiza los 8 rangos de la Dark Brotherhood en /roster sin valores HP', () => {
+  it('renderiza los 9 rangos de la Dark Brotherhood en /roster sin valores HP', () => {
     const rosterHtml = readFileSync(join(DIST_DIR, 'roster/index.html'), 'utf8');
+    expect(rosterHtml).toContain('from New Blade to Speaker');
+
     const ranksStart = rosterHtml.indexOf('<ol class="ranks-list');
     expect(
       ranksStart,
       'Falta la lista <ol class="ranks-list"> en roster/index.html',
     ).toBeGreaterThan(-1);
-    const ranksHtml = rosterHtml.slice(ranksStart);
+    const ranksEnd = rosterHtml.indexOf('</ol>', ranksStart);
+    const ranksHtml = rosterHtml.slice(ranksStart, ranksEnd);
     const expectedRanks = [
       'New Blade',
       'Murderer',
       'Slayer',
       'Eliminator',
       'Assassin',
-      'Executioner',
       'Dark Executioner',
+      'Executioner',
       'Silencer',
+      'Speaker',
     ];
 
-    let lastIndex = -1;
-    for (const rankName of expectedRanks) {
-      const idx = ranksHtml.indexOf(rankName, lastIndex + 1);
-      expect(
-        idx,
-        `Falta o está desordenado el rango ${rankName} en roster/index.html`,
-      ).toBeGreaterThan(lastIndex);
-      lastIndex = idx;
-    }
+    const renderedRanks = Array.from(ranksHtml.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g), (m) =>
+      m[1].trim(),
+    );
+    expect(renderedRanks).toEqual(expectedRanks);
+
+    const renderedRankBadges = Array.from(ranksHtml.matchAll(/Rank\s+(\d+)<\/span>/g), (m) =>
+      Number(m[1]),
+    );
+    expect(renderedRankBadges).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
 
     expect(ranksHtml).toMatch(/Night Mother[’']s Kin/);
     expect(ranksHtml).toMatch(/Night Mother[’']s Rest/);
     expect(ranksHtml).toContain('sanctioned directly by Sithis');
     expect(ranksHtml).toContain('Guild member for at least one month (30 days)');
+    expect(ranksHtml).toContain('reveals a Black Sacrament');
+    expect(ranksHtml).toContain('Hold the title of Silencer for at least 60 days');
     expect(rosterHtml).not.toMatch(/\b\d+\s*HP\b/);
   });
 

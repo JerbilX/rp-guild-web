@@ -1,6 +1,6 @@
 ---
 name: Dark Executioner
-orden: 7
+orden: 6
 requirements:
   - Guild member for at least one month (30 days)
   - Hold the title of Assassin for at least 1 week
