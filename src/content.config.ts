@@ -42,8 +42,8 @@ const roster = defineCollection({
     rango: z.enum([
       'Speaker',
       'Silencer',
-      'Dark Executioner',
       'Executioner',
+      'Dark Executioner',
       'Assassin',
       'Eliminator',
       'Slayer',

@@ -1,6 +1,6 @@
 ---
 name: Executioner
-orden: 6
+orden: 7
 requirements:
   - Guild member for at least one month (30 days)
   - Hold the title of Assassin for at least 1 week
