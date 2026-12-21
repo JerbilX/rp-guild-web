@@ -1,6 +1,6 @@
 ---
 name: Silencer
-orden: 7
+orden: 8
 requirements:
   - 'Obtain the in-game achievement: Silencer'
   - 'Obtain the in-game achievement: Bane of the Gold Coast'

@@ -41,8 +41,8 @@ const roster = defineCollection({
     alias: z.string().min(1),
     rango: z.enum([
       'Speaker',
-      'Dark Executioner',
       'Silencer',
+      'Dark Executioner',
       'Executioner',
       'Assassin',
       'Eliminator',
