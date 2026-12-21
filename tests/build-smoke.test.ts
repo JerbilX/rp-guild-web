@@ -34,7 +34,7 @@ describe('build smoke test', () => {
     expect(existsSync(join(DIST_DIR, 'guild-icon.png'))).toBe(true);
   });
 
-  it('renderiza los 7 rangos de la Dark Brotherhood en /roster sin valores HP', () => {
+  it('renderiza los 8 rangos de la Dark Brotherhood en /roster sin valores HP', () => {
     const rosterHtml = readFileSync(join(DIST_DIR, 'roster/index.html'), 'utf8');
     const ranksStart = rosterHtml.indexOf('<ol class="ranks-list');
     expect(
@@ -49,6 +49,7 @@ describe('build smoke test', () => {
       'Eliminator',
       'Assassin',
       'Executioner',
+      'Dark Executioner',
       'Silencer',
     ];
 
@@ -64,6 +65,7 @@ describe('build smoke test', () => {
 
     expect(ranksHtml).toMatch(/Night Mother[’']s Kin/);
     expect(ranksHtml).toMatch(/Night Mother[’']s Rest/);
+    expect(ranksHtml).toContain('sanctioned directly by Sithis');
     expect(ranksHtml).toContain('Guild member for at least one month (30 days)');
     expect(rosterHtml).not.toMatch(/\b\d+\s*HP\b/);
   });
